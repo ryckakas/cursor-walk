@@ -133,9 +133,6 @@ jobs:
       - name: Install the checker
         run: composer install --working-dir=tools/bc-check --no-interaction --no-progress
 
-      - name: Audit the checker's dependencies
-        run: composer audit --working-dir=tools/bc-check
-
       - name: Backward compatibility
         run: composer bc -- --format=console --format=github-actions
 

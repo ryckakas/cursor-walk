@@ -165,7 +165,9 @@ annotations; a docblock on a closure assignment will not infer a generator's `TS
 - `main` is protected: 7 required checks (`PHP 8.2`/`8.3`/`8.4`/`8.5`, `Cognitive complexity`,
   `Workflow security`, `Public API`), `strict`, `enforce_admins: true`, 0 required approvals. Every
   change — including docs-only — goes through a PR. Renaming a CI job silently un-requires it;
-  update branch protection in the same change.
+  update branch protection in the same change. The `Audit` workflow's job (the `tools/bc-check`
+  lock) is deliberately *not* required: a fresh advisory against the checker's dependencies should
+  get a Dependabot bump, not block every PR. Keep it out of branch protection.
 - **The version moves when compatibility does.** CI's required **Public API** job (`composer bc`)
   compares the PR against the latest release tag and fails on any break of the public API: a
   removed class, method or constant, a changed signature, a narrowed type. Everything reachable

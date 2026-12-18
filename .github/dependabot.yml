@@ -30,6 +30,9 @@ updates:
   # The API checker's own install. Nothing in it ships, so one grouped PR is enough.
   - package-ecosystem: composer
     directory: /tools/bc-check
+    # Its advisories land on packages the checker pulls in, which a direct-only update never moves.
+    allow:
+      - dependency-type: all
     schedule:
       interval: weekly
     cooldown:
