@@ -162,9 +162,10 @@ annotations; a docblock on a closure assignment will not infer a generator's `TS
 
 ## Repository conventions
 
-- `main` is protected: 7 required checks (`PHP 8.2`/`8.3`/`8.4`/`8.5`, `Cognitive complexity`,
-  `Workflow security`, `Public API`), `strict`, `enforce_admins: true`, 0 required approvals. Every
-  change — including docs-only — goes through a PR. Renaming a CI job silently un-requires it;
+- `main` is protected: 8 required checks (`PHP 8.2`/`8.3`/`8.4`/`8.5`, `Cognitive complexity`,
+  `Workflow security`, `Public API`, `Gitleaks`), not `strict` (a PR may merge without updating
+  from `main`; CI on `main` catches what two green PRs break together), `enforce_admins: true`,
+  0 required approvals. Every change — including docs-only — goes through a PR. Renaming a CI job silently un-requires it;
   update branch protection in the same change. The `Audit` workflow's job (the `tools/bc-check`
   lock) is deliberately *not* required: a fresh advisory against the checker's dependencies should
   get a Dependabot bump, not block every PR. Keep it out of branch protection.
